@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How big is a 300–400 kW satellite?</title>
+<meta name="description" content="An interactive calculator and to-scale drawing of the solar arrays and radiators a 300–400 kW satellite would need, compared with the ISS and Starship's payload bay.">
+<meta name="theme-color" content="#0e1519">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How big is a 300–400 kW satellite?">
+<meta property="og:description" content="Change the power and radiator temperature to see solar arrays and radiators drawn to scale beside the International Space Station, a football field and Starship's payload bay.">
+<meta property="og:url" content="https://infohata.github.io/sat-size/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="How big is a 300–400 kW satellite?">
+<meta name="twitter:description" content="An interactive, to-scale comparison of a high-power satellite with the ISS and Starship's payload bay.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 11h10v10H2zm18 0h10v10H20z' fill='%235d9fe8'/%3E%3Cpath d='M12 16h8' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M14 12h4v8h-4z' fill='%23f0a36f'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--bg:#0e1519;--card:#152026;--card2:#101b21;--ink:#edf1ee;--muted:#a7b5b8;--line:#2b3b43;--accent:#73d6be;--solar:#5d9fe8;--solar2:#3d72ad;--heat:#f0a36f;--green:#6e9c76}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:14px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1160px;margin:auto;padding:0 24px 36px}
+a{color:var(--accent);text-underline-offset:3px}
+h1,h2,h3{line-height:1.12;letter-spacing:-.025em;margin:0;font-weight:500}
+h1,h2{font-family:Georgia,"Times New Roman",serif}
+h1{font-size:clamp(38px,6vw,68px);letter-spacing:-.045em;max-width:850px;margin:12px 0 16px}
+h2{font-size:clamp(29px,4vw,42px);margin-bottom:18px}
+h3{font-size:19px;font-weight:650;letter-spacing:-.01em;margin-bottom:8px}
+p{margin:0 0 14px}
+header{padding:40px 0 24px}
+.eyebrow{font:650 12px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.lead{font-size:19px;color:var(--muted);max-width:820px;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
+.workspace{display:grid;grid-template-columns:320px minmax(0,1fr);grid-template-rows:auto 1fr;gap:14px;align-items:start}
+.controls{grid-column:1;grid-row:1/span 2}
+.stats{grid-column:2;grid-row:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}
+.visual{grid-column:2;grid-row:2;width:100%}
+.control-group+.control-group{border-top:1px solid var(--line);margin-top:20px;padding-top:20px}
+.control-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:18px}
+.control-title h2{font:650 17px/1.3 system-ui,sans-serif;letter-spacing:0;margin:0}
+label.range-label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:14px;font-weight:600}
+output{font:600 15px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--ink);white-space:nowrap}
+input[type=range]{display:block;width:100%;height:34px;margin:2px 0 0;accent-color:var(--accent);cursor:pointer;touch-action:pan-y}
+.limits{display:flex;justify-content:space-between;color:var(--muted);font:11px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace}
+.control{margin-bottom:18px}.control:last-child{margin-bottom:0}
+.hint{font-size:12.5px;line-height:1.45;color:var(--muted);margin:7px 0 0}
+button,select{font:inherit;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:8px;min-height:38px;padding:6px 12px}
+button{cursor:pointer;font-size:13px;font-weight:600}
+button:hover,select:hover{border-color:var(--accent)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:#23443e;border-color:#4b9887;color:#c6f7e9}
+.chips{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+.linkish{background:transparent;border:0;padding:4px 0;min-height:30px;color:var(--accent)}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px;min-width:0}
+.stat .label{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.stat strong{display:block;font:600 clamp(26px,3.2vw,36px)/1.25 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:-.045em;margin:3px 0;font-variant-numeric:tabular-nums}
+.stat strong small{font-size:.5em;letter-spacing:0;margin-left:3px;color:var(--muted)}
+.stat .sub{font-size:12.5px;line-height:1.4;color:var(--muted)}
+.solar-text{color:var(--solar)}.heat-text{color:var(--heat)}
+.visual{padding:18px}
+.visual-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
+.visual-head h2{font-family:Georgia,serif;font-size:27px;margin:0 0 4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);margin:0 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.swatch{width:11px;height:11px;border-radius:2px;display:inline-block;flex:none}
+#comparison{display:block;width:100%;height:auto;border-radius:10px;background-color:#0c1317;background-image:radial-gradient(#233139 .8px,transparent .8px);background-size:18px 18px}
+.caption{font-size:12.5px;line-height:1.5;color:var(--muted);margin:12px 0 0}
+.warning{display:none;margin-top:12px;padding:10px 12px;border:1px solid #9c5e40;border-radius:9px;color:#ffd0b3;background:#35231c;font-size:14px}
+.warning.show{display:block}
+details{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+.details-body{padding-top:16px}
+.toggle{display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:14px;font-weight:600;line-height:1.4}
+.toggle input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--accent);flex:none}
+.env{margin-top:12px;padding-top:14px;border-top:1px solid var(--line)}
+select{width:100%;margin-top:10px;font-size:14px}
+.environment-group{margin-top:20px;border-top:1px solid var(--line);padding-top:20px}
+.heat-box{margin-top:12px;font-size:12.5px;color:var(--muted);line-height:1.5}
+.share{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:20px}
+#shareStatus{font-size:12px;color:var(--muted)}
+section.prose{margin-top:64px}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.explain .card p:last-child{margin-bottom:0}
+.explain p{color:#d0d9d8}
+.explain .wide{grid-column:1/-1}
+.chart-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center}
+#chart{display:block;width:100%;height:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}
+th,td{text-align:right;padding:9px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:500}
+.table-scroll{overflow-x:auto}
+.formula{font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--card2);border:1px solid var(--line);padding:14px;border-radius:10px;overflow-wrap:anywhere;margin:10px 0 18px}
+sup a{font-size:11px;text-decoration:none;padding:0 1px}
+ol.sources{padding-left:24px;margin:0}
+ol.sources li{padding:8px 0;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+ol.sources li:target{background:#20332f}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:48px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(min-width:850px){
+ .controls{display:flex;flex-direction:column;gap:12px;background:transparent;border:0;padding:0}
+ .controls>.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+}
+@media(max-width:849px){
+ .workspace{display:flex;flex-direction:column;align-items:stretch}
+ .controls{display:contents}
+ .p-main{order:1}.stats{order:2}.visual{order:3}.p-more{order:4}
+ .controls>.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+}
+@media(max-width:620px){
+ main{padding:0 14px 28px}
+ header{padding:24px 0 18px}
+ h1{font-size:39px;margin:9px 0 12px}
+ .lead{font-size:16px}
+ .controls>.panel,.card{padding:15px}
+ .control{margin-bottom:12px}
+ .control-title{margin-bottom:12px}
+ .stats{grid-template-columns:1fr 1fr;gap:8px}
+ .stat{padding:12px}
+ .stat strong{font-size:28px}
+ .stats .stat:nth-child(3){grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px}
+ .stats .stat:nth-child(3) strong{grid-column:2;grid-row:1/span 2;margin:0}
+ .stats .stat:nth-child(3) .sub{grid-column:1}
+ .visual{padding:12px}
+ .visual-head h2{font-size:24px}
+ .explain,.chart-wrap{grid-template-columns:1fr}
+ section.prose{margin-top:44px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="eyebrow">Interactive explainer · Satellites</div>
+ <h1>How big is a 300–400 kW satellite?</h1>
+ <p class="lead">Elon Musk wrote that future satellites may use <a href="https://x.com/i/status/2138277535976931511">“~300kW of solar per satellite, maybe 400kW”</a>. <a href="https://x.com/MarcusHouse/status/2138483547094892671">Marcus House asked how</a> you could pack and deploy arrays that big, along with the radiators. Change the settings below to estimate both surfaces and compare them on the same scale.</p>
+</header>
+
+<div class="workspace">
+ <div class="controls">
+  <div class="panel p-main">
+   <div class="control-title"><h2>Set the power and temperature</h2><button class="linkish" id="reset" type="button">Reset</button></div>
+   <div class="control">
+    <label class="range-label" for="power">Electrical power <output id="powerOut" for="power"></output></label>
+    <input type="range" id="power" min="10" max="1000" step="10" value="300">
+    <div class="chips" aria-label="Power presets"><button type="button" data-power="300" aria-pressed="true">300 kW</button><button type="button" data-power="400" aria-pressed="false">400 kW</button><span class="hint" id="issRatio" style="align-self:center;margin:0 0 0 3px"></span></div>
+   </div>
+   <div class="control">
+    <label class="range-label" for="temp">Radiator temperature <output id="tempOut" for="temp"></output></label>
+    <input type="range" id="temp" min="250" max="400" step="1" value="300">
+    <div class="limits"><span>250 K (−23 °C)</span><span>400 K (127 °C)</span></div>
+   </div>
+  </div>
+  <div class="panel p-more">
+   <div class="control-title"><h2>Solar arrays</h2></div>
+   <div class="control">
+    <label class="range-label" for="density">Array output <output id="densityOut" for="density"></output></label>
+    <input type="range" id="density" min="100" max="450" step="5" value="250">
+    <div class="limits"><span>100 W/m²</span><span>450 W/m²</span></div>
+    <p class="hint" id="densityHint"></p>
+   </div>
+   <div class="control-group">
+    <div class="control-title"><h2>Radiators</h2></div>
+    <div class="control">
+     <label class="range-label" for="heat">Power becoming waste heat <output id="heatOut" for="heat"></output></label>
+     <input type="range" id="heat" min="0" max="100" step="1" value="100">
+     <p class="hint">100% assumes all electrical power used for computing ends up as heat.</p>
+    </div>
+    <div class="control">
+     <label class="range-label" for="eps">Radiator emissivity <output id="epsOut" for="eps"></output></label>
+     <input type="range" id="eps" min="0.5" max="1" step="0.01" value="0.9">
+     <p class="hint">Emissivity compares a surface's infrared emission with an ideal black body's. 0.9 is an assumption for this model.</p>
+    </div>
+   </div>
+   <div class="environment-group">
+    <label class="toggle"><input type="checkbox" id="env"><span>Add heat from the Sun and Earth</span></label>
+    <p class="hint">Off means an ideal radiator facing only cold, deep space.</p>
+    <div id="envOptions" class="env" hidden>
+     <label for="orientation" style="font-size:13px;color:var(--muted)">Radiator orientation</label>
+     <select id="orientation">
+      <option value="edge">Edge-on to the Sun</option>
+      <option value="face">One face directly toward the Sun</option>
+     </select>
+     <div class="control" style="margin-top:14px">
+      <label class="range-label" for="alpha">Solar absorptivity <output id="alphaOut" for="alpha"></output></label>
+      <input type="range" id="alpha" min="0.05" max="0.9" step="0.01" value="0.2">
+      <p class="hint">Fraction of sunlight absorbed. This is separate from infrared emissivity; white radiator coatings absorb less sunlight than they emit infrared.<sup><a href="#src-thermal">8</a></sup></p>
+     </div>
+    </div>
+    <div class="heat-box" id="heatDetails"></div>
+   </div>
+   <div class="share"><button type="button" id="share">Copy link to these settings</button><span id="shareStatus" role="status"></span></div>
+  </div>
+ </div>
+
+ <div class="stats">
+  <div class="stat"><span class="label solar-text">Solar array area</span><strong id="solarValue"></strong><div class="sub">Facing direct sunlight</div></div>
+  <div class="stat"><span class="label heat-text">Radiator panel area</span><strong id="radValue"></strong><div class="sub" id="radSub">Both faces emit heat</div></div>
+  <div class="stat"><span class="label">Size in iROSA wings</span><strong id="wingsValue"></strong><div class="sub" id="wingsSub"></div></div>
+ </div>
+
+ <div class="card visual">
+  <div class="visual-head">
+   <div><h2>To-scale comparison</h2><div class="sub caption" style="margin:0">One shared scale for all objects</div></div>
+   <button type="button" id="deploy" style="white-space:nowrap">Unroll arrays</button>
+  </div>
+  <div class="legend"><span><i class="swatch" style="background:var(--solar)"></i>Solar arrays</span><span><i class="swatch" style="background:var(--heat)"></i>Radiators</span><span><i class="swatch" style="background:#71808a"></i>ISS original arrays</span><span><i class="swatch" style="background:#47795a"></i>Sports fields</span></div>
+  <svg id="comparison" role="img" aria-labelledby="svgTitle svgDesc"></svg>
+  <div class="warning" id="warning" role="status"></div>
+  <p class="caption" id="drawCaption"></p>
+  <p class="caption">The satellite layout is illustrative, not a SpaceX design. Starship is shown as an end view of its fairing and a simplified side view of its payload envelope. Radiator rectangles show panel area; both faces radiate. The Starship payload bay is far too small to hold any of these arrays deployed, so the arrays have to launch folded or rolled.</p>
+  <table aria-label="Area comparisons">
+   <thead><tr><th scope="col">Reference</th><th scope="col">Dimensions</th><th scope="col">Solar ÷ field</th></tr></thead>
+   <tbody id="compareRows"></tbody>
+  </table>
+ </div>
+</div>
+<div class="sr" id="announcer" aria-live="polite"></div>
+
+<section class="prose">
+ <div class="eyebrow">How to read the estimate</div>
+ <h2 style="margin-top:10px">Packing the power, getting rid of the heat</h2>
+ <div class="explain">
+  <article class="card">
+   <h3>Roll-out arrays already fly</h3>
+   <p>An ISS Roll-Out Solar Array (iROSA) has a mass of 340 kg and unrolls to about 19 m. The energy stored in its rolled-up carbon composite booms drives the deployment, with no motor, in about 10 minutes.<sup><a href="#src-space">3</a></sup></p>
+   <p>Astronauts installed the eighth and final iROSA on 5 November 2026. Together, the eight raised the station's power generation capacity from 160 kW to approximately 215 kW.<sup><a href="#src-nasa">4</a></sup></p>
+   <p>Splitting a larger array into several roll-out wings is one way to fit it into a launch vehicle. NASA says an iROSA produces more than 20 kW.<sup><a href="#src-nasa23">5</a></sup> The iROSA count above compares <strong>area only</strong>; the power each square metre produces comes from the array-output slider. This page does not estimate the stowed volume of the whole satellite.</p>
+  </article>
+  <article class="card">
+   <h3>Radiators need their own surface</h3>
+   <p>Outside the spacecraft, there is no air or water to carry heat away. In a vacuum, heat leaves the spacecraft by thermal radiation.<sup><a href="#src-thermal">8</a></sup> Computing turns electrical energy into heat, so a compute satellite needs radiators in addition to its solar arrays.</p>
+   <p>At the default settings, the solar arrays are still the larger surface: 1,200 m² versus about 363 m² of two-sided radiator panels. Radiators become a bigger share at low temperatures, or when they absorb a lot of sunlight. Radiators also have to fit inside the launch vehicle.</p>
+   <p>The hot radiator must still be cooler than the equipment passing heat to it. Running hotter saves radiator area, but only if the electronics and the heat-transfer system can operate at that temperature.</p>
+  </article>
+  <article class="card wide">
+   <div class="chart-wrap">
+    <div>
+     <h3>Temperature changes radiator size sharply</h3>
+     <p>Each face emits heat at <strong>εσT⁴</strong>. Here ε is emissivity, T is absolute temperature in kelvin, and σ is the Stefan–Boltzmann constant, 5.670374419 × 10⁻⁸ W m⁻² K⁻⁴.<sup><a href="#src-nist">9</a></sup></p>
+     <p>For 300 kW of waste heat and ε = 0.9, an ideal two-sided radiator needs about <strong>752 m² at 250 K</strong>, <strong>363 m² at 300 K</strong> and <strong>196 m² at 350 K</strong>. Going from 300 K to 350 K reduces the ideal area by 46%, because the emitted power rises with the fourth power of temperature.</p>
+     <p class="caption">The chart uses your current settings. The dot marks the selected temperature.</p>
+    </div>
+    <svg id="chart" role="img" aria-label="Radiator panel area versus radiator temperature"></svg>
+   </div>
+  </article>
+ </div>
+</section>
+
+<section class="prose">
+ <div class="eyebrow">Model</div>
+ <h2 style="margin-top:10px">How the numbers are calculated</h2>
+ <div class="card">
+  <h3>Solar arrays</h3>
+  <div class="formula">solar area (m²) = electrical power (W) ÷ array output (W/m²)</div>
+  <p>Sunlight near Earth carries about 1,361 W/m², the nominal value set by the International Astronomical Union.<sup><a href="#src-sun">6</a></sup> As one example of a space solar cell, Spectrolab's XTJ Prime triple-junction cell starts at 30.7% efficiency. Spectrolab lists 26.7% after exposure to 10¹⁵ electrons of 1 MeV per cm², its 15-year geostationary-orbit test point. These are cell figures at 28 °C, measured by the manufacturer at 1,353 W/m².<sup><a href="#src-cell">7</a></sup></p>
+  <p>The default <strong>250 W/m² is an assumed array-level estimate</strong>, equal to 18.4% of 1,361 W/m². It is intentionally lower than the cell figures, as a rough allowance for gaps between cells, heat, electrical losses and degradation. It is not a measured end-of-life value for any particular array. The calculation assumes the arrays face the Sun directly. It does not add spare capacity for charging batteries or operating through eclipses.</p>
+
+  <h3 style="margin-top:26px">Radiators</h3>
+  <div class="formula">waste heat (W) = electrical power (W) × waste-heat fraction<br>radiator panel area (m²) = waste heat ÷ (2 × ε × σ × T⁴ − absorbed external heat)</div>
+  <p>The panel area above is the area of one side of the radiator. Because a flat panel radiates from both sides, its total emitting surface is twice as large. The model assumes a uniform temperature across the panel and full view of space, and it ignores the very small amount of heat arriving from deep space. All waste heat from electrical power is assigned to these radiators. Sunlight absorbed and re-emitted directly by the solar arrays is not included.</p>
+  <p>When external heating is enabled, the calculator uses a simplified estimate:</p>
+  <ul>
+   <li>Earth emits roughly 240 W/m² on average, balancing the sunlight it absorbs. About 71% of incoming sunlight is absorbed, leaving about 29% reflected.<sup><a href="#src-earth">10</a></sup></li>
+   <li>One radiator face is assumed to see Earth with a view factor of 0.8. It receives 0.8 × 240 W/m² of Earth infrared and 0.8 × 0.29 × 1,361 W/m² of reflected sunlight.</li>
+   <li>Infrared absorption equals infrared emissivity. Reflected and direct sunlight are multiplied by the separate solar-absorptivity setting, initially 0.2.</li>
+   <li>If one face points directly at the Sun, that face also receives the full 1,361 W/m². Edge-on, direct sunlight is taken as zero.</li>
+  </ul>
+  <p>The view factor and solar absorptivity are chosen assumptions. Actual heating changes with orbit, altitude, orientation and coating condition. This estimate combines the listed inputs at one instant; it is not an orbital simulation. If absorbed external heat equals or exceeds emitted heat, no finite radiator can reject the waste heat at that temperature.</p>
+
+  <h3 style="margin-top:26px">Reference objects</h3>
+  <p>NASA gives the ISS as 109 m end to end, with solar arrays spanning 73 m across both sides, a 94 m truss and a 67 m pressurized-module length.<sup><a href="#src-iss">11</a></sup> The original arrays are 112 × 39 ft (about 34.1 × 11.9 m), and the iROSAs sit over them.<sup><a href="#src-nasa23">5</a></sup> Placement and the smaller ISS structures in the drawing are simplified; ISS radiators are omitted.</p>
+  <p>Space.com reports iROSA as 19 m long.<sup><a href="#src-space">3</a></sup> Spaceflight Now gives 19 × 6 m.<sup><a href="#src-sfnow">12</a></sup> This page uses that nominal size, 114 m². NASA's 2023 description gives slightly different rounded dimensions, 60 × 20 ft (18.2 × 6 m).<sup><a href="#src-nasa23">5</a></sup></p>
+  <p>Starship's fairing is 9 m in outer diameter. The usable payload envelope is 8 m in diameter and reaches 17.24 m high in the diagram, with an extended option up to 22 m. These figures come from SpaceX's Starship Users Guide, revision 1.0, March 2020.<sup><a href="#src-starship">13</a></sup></p>
+  <p style="margin-bottom:0">The football field is drawn at 105 × 68 m, within the international dimensions,<sup><a href="#src-football">14</a></sup> and the doubles tennis court at 23.77 × 10.97 m.<sup><a href="#src-tennis">15</a></sup></p>
+ </div>
+</section>
+
+<section class="prose">
+ <h2>Sources</h2>
+ <ol class="sources">
+  <li id="src-elon"><a href="https://x.com/i/status/2138277535976931511">Elon Musk on X, 30 December 2026</a>: “~300kW of solar per satellite, maybe 400kW”.</li>
+  <li id="src-marcus"><a href="https://x.com/MarcusHouse/status/2138483547094892671">Marcus House on X, 31 December 2026</a>: question about packing and deploying the arrays and radiators.</li>
+  <li id="src-space"><a href="https://www.space.com/astronauts-spacewalk-space-station-irosa-solar-array-deployed">Space.com, 3 December 2022</a>: iROSA mass, length and motorless deployment. See also <a href="https://en.cite-espace.com/space-news/the-last-two-next-generation-solar-arrays-installed-on-the-iss/">Cité de l'espace, 6 November 2026</a>.</li>
+  <li id="src-nasa"><a href="https://www.nasa.gov/blogs/spacestation/2026/11/05/spacewalkers-install-final-roll-out-solar-array/">NASA, 5 November 2026</a>: final iROSA installation and ISS power increase from 160 kW to approximately 215 kW.</li>
+  <li id="src-nasa23"><a href="https://www.nasa.gov/blogs/spacestation/2023/06/09/nasa-spacewalkers-complete-solar-array-installation/">NASA, 9 June 2023</a>: original ISS array and iROSA dimensions, and iROSA power.</li>
+  <li id="src-sun"><a href="https://arxiv.org/abs/1605.09788">IAU 2015 Resolution B3, nominal solar and planetary quantities</a>: nominal solar irradiance of 1,361 W/m². See also <a href="https://espo.nasa.gov/hs3/content/A_new_lower_value_of_total_solar_irradiance_Evidence_and_climate_significance">Kopp and Lean (2011)</a>.</li>
+  <li id="src-cell"><a href="https://www.spectrolab.com/photovoltaics/XTJ-Prime_Data_Sheet.pdf">Spectrolab XTJ Prime data sheet</a>: beginning-of-life and post-irradiation cell efficiency.</li>
+  <li id="src-thermal"><a href="https://www.nasa.gov/smallsat-institute/sst-soa/thermal-control/">NASA, State-of-the-Art of Small Spacecraft Technology: Thermal Control</a>: heat transfer in vacuum, environmental heating and radiator coatings.</li>
+  <li id="src-nist"><a href="https://physics.nist.gov/cgi-bin/cuu/Value?eqsigma">NIST CODATA</a>: Stefan–Boltzmann constant.</li>
+  <li id="src-earth"><a href="https://earthobservatory.nasa.gov/features/EnergyBalance/page2.php">NASA Earth Observatory: Climate and Earth's Energy Budget</a>: absorbed sunlight and Earth's energy balance.</li>
+  <li id="src-iss"><a href="https://www.nasa.gov/international-space-station/space-station-facts-and-figures/">NASA: International Space Station Facts and Figures</a>: ISS dimensions.</li>
+  <li id="src-sfnow"><a href="https://spaceflightnow.com/2021/06/02/new-solar-arrays-ready-to-upgrade-international-space-stations-power-grid/">Spaceflight Now, 2 June 2021</a>: iROSA dimensions of 19 × 6 m.</li>
+  <li id="src-starship"><a href="https://web.mit.edu/2.70/Reading%20Materials/SpaceX%20%20Starship_users_guide_v1.pdf">SpaceX Starship Users Guide, revision 1.0, March 2020</a> (copy hosted by MIT), page 2: fairing and payload envelope.</li>
+  <li id="src-football"><a href="https://www.theifab.com/laws/latest/the-field-of-play/">IFAB Laws of the Game: The Field of Play</a>; <a href="https://en.wikipedia.org/wiki/Football_pitch">football pitch dimensions</a> for the common 105 × 68 m size.</li>
+  <li id="src-tennis"><a href="https://en.wikipedia.org/wiki/Tennis_court">Tennis court dimensions</a>, based on the International Tennis Federation rules.</li>
+ </ol>
+</section>
+<footer><span>Estimates for a generic satellite. Sources checked 31 December 2026.</span><span>Kęstutis Januškevičius · by <a href="https://x.com/infohata">@infohata</a></span></footer>
+</main>
+<noscript><p style="padding:20px">Enable JavaScript to use the calculator. At 300 kW and 250 W/m², the solar arrays need 1,200 m². At 300 K and emissivity 0.9, ideal two-sided radiators need about 363 m² of panels.</p></noscript>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const SIGMA=5.670374419e-8, SUN=1361, IROSA=19*6;
+const defaults={power:300,temp:300,density:250,heat:100,eps:.9,alpha:.2};
+let state={...defaults,env:false,orientation:"edge"};
+let deployProgress=1, animation=null;
+
+const fmt=(n,d=0)=>Number.isFinite(n)?n.toLocaleString("en-US",{maximumFractionDigits:d,minimumFractionDigits:d}):"—";
+const area=n=>!Number.isFinite(n)?"Not possible":fmt(n,n>0&&n<10?1:0);
+const areaHTML=n=>Number.isFinite(n)?area(n)+"<small> m²</small>":"<span style='font-size:.65em'>Not possible</span>";
+
+function thermal(T,s=state){
+ const emitted=2*s.eps*SIGMA*Math.pow(T,4);
+ const earthIR=s.env?s.eps*240*.8:0;
+ const albedo=s.env?s.alpha*.29*SUN*.8:0;
+ const direct=s.env&&s.orientation==="face"?s.alpha*SUN:0;
+ const absorbed=earthIR+albedo+direct;
+ const net=emitted-absorbed;
+ const heat=s.power*1000*s.heat/100;
+ const radiator=heat===0?0:(net>0?heat/net:Infinity);
+ return {emitted,earthIR,albedo,direct,absorbed,net,heat,radiator};
+}
+function calc(){
+ const solar=state.power*1000/state.density;
+ return {...thermal(state.temp),solar,wings:solar/IROSA};
+}
+
+function rect(x,y,w,h,fill,extra=""){return '<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+Math.max(0,h)+'" fill="'+fill+'" '+extra+'/>';}
+function line(x1,y1,x2,y2,stroke="#9aa8ad",width=1,extra=""){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+stroke+'" stroke-width="'+width+'" vector-effect="non-scaling-stroke" '+extra+'/>';}
+
+function cells(x,y,w,h,fill,stroke,cols=8,rows=3){
+ let out=rect(x,y,w,h,fill,'stroke="'+stroke+'" stroke-width=".8" vector-effect="non-scaling-stroke"');
+ let d="";
+ for(let i=1;i<cols;i++){const xx=x+w*i/cols;d+="M"+xx+" "+y+"V"+(y+h);}
+ for(let j=1;j<rows;j++){const yy=y+h*j/rows;d+="M"+x+" "+yy+"H"+(x+w);}
+ out+='<path d="'+d+'" fill="none" stroke="#0c1317" stroke-opacity=".38" stroke-width=".7" vector-effect="non-scaling-stroke"/>';
+ return out;
+}
+
+function satellite(d){
+ const L=Math.sqrt(d.solar/4*(19/6)), W=L/(19/6);
+ const gap=Math.min(1.5,W*.2), inner=2;
+ const solarW=2*(inner+L), solarH=2*W+gap;
+ const hasRad=Number.isFinite(d.radiator)&&d.radiator>0;
+ const rw=hasRad?Math.sqrt(d.radiator/2/2.4):0;
+ const rl=rw*2.4;
+ const radGap=Math.min(2,rw*.3);
+ const radW=hasRad?2*rl+radGap:0;
+ const connector=hasRad?Math.max(2,Math.min(4,W*.3)):0;
+ const width=Math.max(solarW,radW,8), height=solarH+(hasRad?connector+rw:0);
+ // Keep geometry centered; draw the central body within the available inner gap.
+ const cx=width/2, cy=solarH/2;
+ let back=line(cx-inner-L*.15,cy,cx+inner+L*.15,cy,"#b8c3c5",1.5);
+ if(hasRad){
+  back+=line(cx,cy,cx,solarH+connector+rw/2,"#b8c3c5",1.5);
+  back+=line(cx-radGap-rl/2,solarH+connector+rw/2,cx+radGap+rl/2,solarH+connector+rw/2,"#b8c3c5",1.5);
+ }
+ let solar="";
+ for(const side of [-1,1]){
+  for(let row=0;row<2;row++){
+   const y=row===0?0:W+gap;
+   const x=side<0?cx-inner-L:cx+inner;
+   const anchor=side<0?cx-inner:cx+inner;
+   back+=line(anchor,y+W/2,anchor,cy,"#b8c3c5",1.2);
+   const p=.03+.97*deployProgress;
+   solar+='<g transform="translate('+anchor+' 0) scale('+p+' 1) translate('+(-anchor)+' 0)">'+cells(x,y,L,W,"#376fa9","#89bdf2",10,4)+'</g>';
+  }
+ }
+ let rad="";
+ if(hasRad){
+  for(const side of [-1,1]){
+   const x=side<0?cx-radGap/2-rl:cx+radGap/2;
+   rad+=cells(x,solarH+connector,rl,rw,"#d98d5d","#f5bb94",8,3);
+  }
+ }
+ // Redraw the horizontal radiator support behind panels by keeping supports first.
+ const body=rect(cx-2,cy-3,4,6,"#e0e5df",'rx=".5"');
+ return {w:width,h:Math.max(height,6),draw:back+solar+rad+body,label:"Estimated satellite",sub:fmt(state.power)+" kW · illustrative layout"};
+}
+
+function iss(){
+ const w=109,h=73, cy=h/2;
+ const len=112*.3048, wid=39*.3048;
+ let back=rect((w-94)/2,cy-1.5,94,3,"#aab4b5");
+ let arrays="";
+ // Four original wings on each side, grouped into two pairs.
+ const offsets=[0,wid+.8,27,27+wid+.8];
+ for(const side of [-1,1]){
+  for(const off of offsets){
+   const x=side<0?off:w-off-wid;
+   for(const vertical of [-1,1]){
+    const y=vertical<0?0:h-len;
+    back+=line(x+wid/2,cy,x+wid/2,vertical<0?len:y,"#aab4b5",1.5);
+    arrays+=cells(x,y,wid,len,"#596b75","#84949c",4,10);
+    const ix=x+(wid-6)/2;
+    const iy=vertical<0?len-19:y;
+    arrays+=cells(ix,iy,6,19,"#3f78ae","#80b4e6",2,6);
+   }
+  }
+ }
+ const modules=rect(w/2-2.3,cy-33.5,4.6,67,"#d5dcd6",'rx="1.5"')+rect(w/2-8,cy-2.3,16,4.6,"#d5dcd6",'rx="1"');
+ return {w,h,draw:back+arrays+modules,label:"International Space Station",sub:"109 m × 73 m · ~215 kW"};
+}
+function football(){
+ const w=105,h=68;
+ let d=rect(0,0,w,h,"#294d38",'stroke="#79a587" stroke-width="1" vector-effect="non-scaling-stroke"');
+ const a='fill="none" stroke="#86ad91" stroke-width="1" vector-effect="non-scaling-stroke"';
+ d+=line(52.5,0,52.5,68,"#86ad91");
+ d+='<circle cx="52.5" cy="34" r="9.15" '+a+'/>';
+ d+=rect(0,34-20.16,16.5,40.32,"none",a)+rect(105-16.5,34-20.16,16.5,40.32,"none",a);
+ return {w,h,draw:d,label:"Football field",sub:"105 m × 68 m"};
+}
+function tennis(){
+ const w=23.77,h=10.97;
+ let d=rect(0,0,w,h,"#294d38",'stroke="#86ad91" stroke-width="1" vector-effect="non-scaling-stroke"');
+ const a='fill="none" stroke="#86ad91" stroke-width="1" vector-effect="non-scaling-stroke"';
+ const s=(10.97-8.23)/2;
+ d+=line(0,s,w,s,"#86ad91")+line(0,h-s,w,h-s,"#86ad91")+line(w/2,0,w/2,h,"#b3cbb8");
+ d+=line(w/2-6.4,s,w/2-6.4,h-s,"#86ad91")+line(w/2+6.4,s,w/2+6.4,h-s,"#86ad91")+line(w/2-6.4,h/2,w/2+6.4,h/2,"#86ad91");
+ return {w,h,draw:d,label:"Tennis court",sub:"23.77 m × 10.97 m"};
+}
+function starship(){
+ // End view of the 9 m outer fairing and 8 m usable envelope,
+ // beside a simplified side view of the 8 m × 17.24 m usable envelope.
+ const sideX=14;
+ const top=0;
+ let d='<circle cx="4.5" cy="'+(17.24-4.5)+'" r="4.5" fill="#303c43" stroke="#c5ced0" stroke-width="1" vector-effect="non-scaling-stroke"/>';
+ d+='<circle cx="4.5" cy="'+(17.24-4.5)+'" r="4" fill="#17262d" stroke="#73d6be" stroke-width="1" stroke-dasharray="3 2" vector-effect="non-scaling-stroke"/>';
+ d+='<path d="M '+sideX+' 17.24 V 8 C '+sideX+' 3.5 '+(sideX+1.2)+' 1 '+(sideX+2.5)+' 0 H '+(sideX+5)+' L '+(sideX+8)+' 8 V 17.24 Z" fill="#203b37" stroke="#73d6be" stroke-width="1" vector-effect="non-scaling-stroke"/>';
+ return {w:22,h:17.24,draw:d,label:"Starship payload bay",sub:"9 m outer · 8 m usable"};
+}
+
+function text(x,y,content,size=13,fill="#edf1ee",anchor="middle",weight=500){
+ return '<text x="'+x.toFixed(2)+'" y="'+y.toFixed(2)+'" text-anchor="'+anchor+'" fill="'+fill+'" font-family="system-ui,sans-serif" font-size="'+size+'" font-weight="'+weight+'">'+content+'</text>';
+}
+
+function renderDrawing(d){
+ const svg=$("comparison");
+ const width=Math.max(280,Math.round(svg.getBoundingClientRect().width||700));
+ const wide=width>=650;
+ const sat=satellite(d), station=iss(), foot=football(), ten=tennis(), ship=starship();
+ // Each row has fixed fractional columns. Labels stay the same pixel size.
+ let rows;
+ if(wide){
+   rows=[
+    [{o:sat,f:.5},{o:station,f:.5}],
+    [{o:foot,f:.5},null]
+   ];
+ }else{
+   rows=[
+    [{o:sat,f:1}],
+    [{o:station,f:1}],
+    [{o:foot,f:1}],
+    [{o:ten,f:.5},{o:ship,f:.5}]
+   ];
+ }
+ // Avoid wasting half the width: stack the largest objects in mobile view.
+ // On desktop, put the satellite above the ISS if it is much larger.
+ if(wide && sat.w>station.w*1.55){
+   rows=[[{o:sat,f:1}],[{o:station,f:.5},{o:foot,f:.5}],[{o:ten,f:.5},{o:ship,f:.5}]];
+ }
+
+ // Build a normalized layout, using a nested split for tennis and Starship on desktop.
+ let normalized=[];
+ for(const row of rows){
+  if(wide && row.length===2 && row[1]===null){
+   normalized.push([{o:foot,f:.5},{o:ten,f:.25},{o:ship,f:.25}]);
+  }else normalized.push(row);
+ }
+ let scale=Infinity;
+ for(const row of normalized)for(const c of row){
+   const available=width*c.f-28;
+   scale=Math.min(scale,available/c.o.w);
+ }
+ // Limit height on large screens while retaining a common scale.
+ const totalObjectHeight=normalized.reduce((sum,row)=>sum+Math.max(...row.map(c=>c.o.h)),0);
+ scale=Math.min(scale,(wide?760:900)/totalObjectHeight);
+
+ let y=14, out='<title id="svgTitle">Satellite, ISS, sports fields and Starship payload bay at the same scale</title><desc id="svgDesc">Estimated solar area '+area(d.solar)+' square metres. Radiator panel area '+(Number.isFinite(d.radiator)?area(d.radiator)+' square metres':'not possible at these settings')+'.</desc>';
+ for(let i=0;i<normalized.length;i++){
+   const row=normalized[i];
+   let x=0;
+   const maxH=Math.max(...row.map(c=>c.o.h))*scale;
+   for(const c of row){
+     const cw=width*c.f, center=x+cw/2;
+     let label=c.o.label, sub=c.o.sub;
+     if(cw<190){
+       if(c.o===ten){label="Tennis court";sub="23.77 × 10.97 m";}
+       if(c.o===ship){label="Starship bay";sub="9 m outer / 8 m usable";}
+     }
+     out+=text(center,y+14,label,width<500?13:14,"#edf1ee","middle",600);
+     out+=text(center,y+31,sub,width<500?11.5:12,"#a7b5b8");
+     const oy=y+43+(maxH-c.o.h*scale)/2;
+     out+='<g data-object="'+c.o.label+'" transform="translate('+(center-c.o.w*scale/2).toFixed(3)+' '+oy.toFixed(3)+') scale('+scale.toFixed(6)+')">'+c.o.draw+'</g>';
+     x+=cw;
+   }
+   y+=43+maxH+23;
+   if(i<normalized.length-1)out+=line(14,y-11,width-14,y-11,"#233139",1);
+ }
+ const choices=[1,2,5,10,20,25,50,100,200,250,500];
+ let bar=choices[0];
+ for(const c of choices)if(c*scale<=Math.min(130,width*.3))bar=c;
+ const bx=16,by=y+5;
+ out+=line(bx,by,bx+bar*scale,by,"#edf1ee",2)+line(bx,by-4,bx,by+4,"#edf1ee",1)+line(bx+bar*scale,by-4,bx+bar*scale,by+4,"#edf1ee",1);
+ out+=text(bx+bar*scale+9,by+4,bar+" m",12,"#edf1ee","start");
+ const height=y+24;
+ svg.setAttribute("viewBox","0 0 "+width+" "+height);
+ svg.setAttribute("height",height);
+ svg.dataset.scale=String(scale);
+ svg.innerHTML=out;
+}
+
+function renderChart(d){
+ const svg=$("chart"), width=Math.max(260,Math.round(svg.getBoundingClientRect().width||440)),height=270;
+ const left=54,right=14,top=30,bottom=42;
+ const vals=[];
+ for(let t=250;t<=400;t++){vals.push({t,v:thermal(t).radiator});}
+ const finite=vals.map(p=>p.v).filter(Number.isFinite);
+ // Cap extreme asymptotic values so the rest of the curve remains readable.
+ let max=Math.max(1,...finite);
+ const current=d.radiator;
+ if(vals.some(p=>!Number.isFinite(p.v))){
+   const baseline=Math.max(thermalForIdeal(250),Number.isFinite(current)?current:0,1);
+   max=Math.min(max,baseline*3);
+ }
+ if(max===0)max=1;
+ max*=1.08;
+ const X=t=>left+(t-250)/150*(width-left-right);
+ const Y=v=>top+(1-v/max)*(height-top-bottom);
+ let out="";
+ for(let i=0;i<=4;i++){
+   const v=max*i/4,yy=Y(v);
+   out+=line(left,yy,width-right,yy,"#2b3b43")+text(left-7,yy+4,compact(v),11,"#a7b5b8","end");
+ }
+ for(const t of [250,300,350,400])out+=text(X(t),height-bottom+20,t+" K",11,"#a7b5b8");
+ let path="",pen=false;
+ for(const p of vals){
+   if(Number.isFinite(p.v)&&p.v<=max){path+=(pen?"L":"M")+X(p.t).toFixed(2)+" "+Y(p.v).toFixed(2);pen=true;}
+   else pen=false;
+ }
+ out+='<path d="'+path+'" fill="none" stroke="#f0a36f" stroke-width="2.5"/>';
+ if(Number.isFinite(current)&&current<=max)out+='<circle cx="'+X(state.temp)+'" cy="'+Y(current)+'" r="5.5" fill="#f0a36f" stroke="#152026" stroke-width="2"/>';
+ out+=text((left+width-right)/2,height-3,"Radiator temperature",11,"#a7b5b8");
+ out+=text(0,12,"Panel area, m²",11,"#a7b5b8","start");
+ svg.setAttribute("viewBox","0 0 "+width+" "+height);
+ svg.innerHTML=out;
+}
+function thermalForIdeal(t){return state.power*1000*state.heat/100/(2*state.eps*SIGMA*t**4);}
+function compact(v){return v>=10000?fmt(v/1000,0)+"k":v>=1000?fmt(v/1000,1)+"k":fmt(v);}
+
+function readControls(){
+ for(const k of Object.keys(defaults))state[k]=Number($(k).value);
+ state.env=$("env").checked;
+ state.orientation=$("orientation").value;
+}
+function writeControls(){
+ for(const k of Object.keys(defaults))$(k).value=String(state[k]);
+ $("env").checked=state.env;$("orientation").value=state.orientation;
+}
+function update(){
+ const d=calc();
+ $("powerOut").textContent=fmt(state.power)+" kW";
+ $("tempOut").textContent=fmt(state.temp)+" K ("+fmt(state.temp-273.15)+" °C)";
+ $("densityOut").textContent=fmt(state.density)+" W/m²";
+ $("heatOut").textContent=fmt(state.heat)+"%";
+ $("epsOut").textContent=state.eps.toFixed(2);
+ $("alphaOut").textContent=state.alpha.toFixed(2);
+ for(const k of Object.keys(defaults))$(k).setAttribute("aria-valuetext",$(k+"Out").textContent);
+ document.querySelectorAll("[data-power]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.power)===state.power)));
+ $("issRatio").textContent=fmt(state.power/215,2)+"× ISS power";
+ $("densityHint").textContent="Equals "+fmt(state.density/SUN*100,1)+"% of sunlight at 1,361 W/m². The default 250 W/m² is an assumed estimate for the whole array, including losses and degradation.";
+ $("solarValue").innerHTML=areaHTML(d.solar);
+ $("radValue").innerHTML=areaHTML(d.radiator);
+ $("radSub").textContent=Number.isFinite(d.radiator)?"Both faces emit heat":"Raise the temperature or reduce absorbed heat";
+ $("wingsValue").textContent=fmt(d.wings,d.wings<10?2:1);
+ $("wingsSub").textContent="By area, at 19 × 6 m per wing";
+ $("envOptions").hidden=!state.env;
+ $("heatDetails").innerHTML="<div>Waste heat: "+fmt(d.heat/1000,d.heat%1000?1:0)+" kW</div><div>Emitted: "+fmt(d.emitted)+" W/m² from both faces</div>"+(state.env?"<div>Absorbed externally: "+fmt(d.absorbed)+" W/m²</div><div>Net cooling: "+fmt(d.net)+" W/m²</div><div>Ideal area without external heat: "+area(thermalForIdeal(state.temp))+" m²</div>":"");
+ const impossible=!Number.isFinite(d.radiator);
+ $("warning").classList.toggle("show",impossible);
+ $("warning").textContent=impossible?"The radiator absorbs at least as much external heat as it emits. Increase its temperature or turn it edge-on to the Sun. The radiator is omitted from this drawing.":"";
+ $("drawCaption").textContent="Solar arrays: "+fmt(d.solar/(23.77*10.97),1)+" doubles tennis courts. "+(Number.isFinite(d.radiator)?"Solar arrays and radiators together: "+fmt((d.solar+d.radiator)/(105*68),2)+" football fields.":"");
+ const refs=[["Tennis court",23.77*10.97,"23.77 × 10.97 m"],["Football field",105*68,"105 × 68 m"]];
+ $("compareRows").innerHTML=refs.map(r=>"<tr><th scope='row' style='color:inherit'>"+r[0]+"</th><td>"+r[2]+"</td><td>"+fmt(d.solar/r[1],2)+"×</td></tr>").join("");
+ renderDrawing(d);renderChart(d);
+}
+function params(){
+ const p=new URLSearchParams();
+ for(const k of Object.keys(defaults))p.set(k,String(state[k]));
+ p.set("env",state.env?"1":"0");p.set("orientation",state.orientation);
+ return p;
+}
+function loadParams(){
+ const p=new URLSearchParams(location.search);
+ for(const k of Object.keys(defaults)){
+   if(!p.has(k)||p.get(k)==="")continue;
+   const v=Number(p.get(k)),el=$(k);
+   if(Number.isFinite(v)&&v>=Number(el.min)&&v<=Number(el.max))state[k]=v;
+ }
+ state.env=p.get("env")==="1";
+ if(p.get("orientation")==="face")state.orientation="face";
+}
+function stopAnimation(){if(animation!==null){cancelAnimationFrame(animation);animation=null;}deployProgress=1;$("deploy").disabled=false;}
+for(const k of Object.keys(defaults)){
+ $(k).addEventListener("input",()=>{stopAnimation();readControls();update();});
+ $(k).addEventListener("change",()=>{const d=calc();$("announcer").textContent="Solar arrays "+area(d.solar)+" square metres. Radiators "+area(d.radiator)+(Number.isFinite(d.radiator)?" square metres.":".");});
+}
+for(const id of ["env","orientation"])$(id).addEventListener("change",()=>{stopAnimation();readControls();update();});
+document.querySelectorAll("[data-power]").forEach(b=>b.addEventListener("click",()=>{stopAnimation();state.power=Number(b.dataset.power);writeControls();update();}));
+$("reset").addEventListener("click",()=>{stopAnimation();state={...defaults,env:false,orientation:"edge"};writeControls();update();history.replaceState(null,"",location.pathname+location.hash);$("shareStatus").textContent="";});
+$("deploy").addEventListener("click",()=>{
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches){deployProgress=1;renderDrawing(calc());return;}
+ stopAnimation();deployProgress=0;$("deploy").disabled=true;
+ const start=performance.now();
+ function frame(now){
+   const t=Math.min(1,(now-start)/1800);
+   deployProgress=1-Math.pow(1-t,3);
+   renderDrawing(calc());
+   if(t<1)animation=requestAnimationFrame(frame);
+   else{animation=null;$("deploy").disabled=false;}
+ }
+ animation=requestAnimationFrame(frame);
+});
+$("share").addEventListener("click",async()=>{
+ const url=location.origin==="null"||location.protocol==="file:"?location.href.split(/[?#]/)[0]+"?"+params():location.origin+location.pathname+"?"+params();
+ history.replaceState(null,"",url);
+ try{await navigator.clipboard.writeText(url);$("shareStatus").textContent="Link copied.";}
+ catch{$("shareStatus").textContent="The settings are now in the address bar.";}
+});
+loadParams();writeControls();update();
+let lastWidth=0;
+new ResizeObserver(entries=>{
+ const w=Math.round(entries[0].contentRect.width);
+ if(w!==lastWidth){lastWidth=w;const d=calc();renderDrawing(d);renderChart(d);}
+}).observe($("comparison"));
+</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+you can change the power and radiator temperature here to see the solar arrays and radiators drawn to scale next to the iss and starship's payload bay. one option for packing is several roll-out wings like the iss already uses: https://infohata.github.io/sat-size/
